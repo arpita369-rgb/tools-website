@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Image Converter</title>
+</head>
+<body>
+
+<h2>Image Converter</h2>
+
+<input type="file" id="upload">
+
+<select id="format">
+<option value="image/jpeg">JPG</option>
+<option value="image/png">PNG</option>
+<option value="image/webp">WEBP</option>
+</select>
+
+<button onclick="convert()">Convert</button>
+
+<canvas id="canvas" style="display:none"></canvas>
+
+<script>
+function convert(){
+
+let file=document.getElementById("upload").files[0];
+let format=document.getElementById("format").value;
+
+let img=new Image();
+img.src=URL.createObjectURL(file);
+
+img.onload=function(){
+
+let canvas=document.getElementById("canvas");
+let ctx=canvas.getContext("2d");
+
+canvas.width=img.width;
+canvas.height=img.height;
+
+ctx.drawImage(img,0,0);
+
+let link=document.createElement("a");
+link.download="converted";
+link.href=canvas.toDataURL(format);
+link.click();
+
+}
+
+}
+</script>
+
+</body>
+</html>

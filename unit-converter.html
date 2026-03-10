@@ -1,0 +1,22 @@
+<h2>KM to Miles Converter</h2>
+
+<input id="km">
+
+<button onclick="convert()">Convert</button>
+
+<p id="ans"></p>
+
+<script>
+
+function convert(){
+
+let km=document.getElementById("km").value;
+
+let miles=km*0.621371;
+
+document.getElementById("ans").innerHTML=
+miles+" Miles";
+
+}
+
+</script>

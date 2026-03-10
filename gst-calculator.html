@@ -1,0 +1,28 @@
+<h2>GST Calculator</h2>
+
+Amount
+<input id="amount">
+
+GST %
+<input id="gst">
+
+<button onclick="calc()">Calculate</button>
+
+<p id="result"></p>
+
+<script>
+
+function calc(){
+
+let amt = document.getElementById("amount").value;
+let gst = document.getElementById("gst").value;
+
+let gstAmount = amt * gst /100;
+let total = Number(amt) + gstAmount;
+
+document.getElementById("result").innerHTML =
+"Total = " + total;
+
+}
+
+</script>

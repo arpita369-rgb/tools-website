@@ -1,0 +1,31 @@
+<h2>EMI Calculator</h2>
+
+Loan Amount
+<input id="loan"><br><br>
+
+Interest Rate
+<input id="rate"><br><br>
+
+Months
+<input id="month"><br><br>
+
+<button onclick="emi()">Calculate</button>
+
+<p id="output"></p>
+
+<script>
+
+function emi(){
+
+let P = document.getElementById("loan").value;
+let R = document.getElementById("rate").value/12/100;
+let N = document.getElementById("month").value;
+
+let EMI = P*R*Math.pow(1+R,N)/(Math.pow(1+R,N)-1);
+
+document.getElementById("output").innerHTML =
+"Monthly EMI = " + EMI.toFixed(2);
+
+}
+
+</script>
